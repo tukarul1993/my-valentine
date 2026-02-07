@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ganesh ❤️ Riddhi</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@1,500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 50px;
+    border-radius: 24px;
+    max-width: 540px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    animation: fadeIn 2s ease;
+}
+
+/* Fonts & Text */
+.name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 58px;
+    color: #ff4d6d;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #888;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.love-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.highlight-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px;
+    color: #ff4d6d;
+}
+
+.question-text {
+    font-size: 18px;
+    color: #555;
+    margin-top: 15px;
+}
+
+/* Heart */
+.heart {
+    font-size: 60px;
+    animation: beat 1.5s infinite;
+    margin: 25px 0;
+}
+
+/* Buttons */
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.main-btn {
+    background: #ff4d6d;
+    color: white;
+    margin-top: 25px;
+}
+
+#options {
+    margin-top: 30px;
+    position: relative;
+    height: 100px;
+}
+
+.yes-btn {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no-btn {
+    background: #999;
+    color: white;
+    position: absolute;
+    transition: left 0.25s ease-out, top 0.25s ease-out;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+}
+
+/* Final Message */
+#finalMessage {
+    font-size: 26px;
+    margin-top: 30px;
+    color: #ff4d6d;
+    font-weight: bold;
+    animation: fadeIn 1.5s ease;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+}
+
+/* Utilities */
+.hidden {
+    display: none;
+}
+
+/* Floating hearts */
+.floating-heart {
+    position: absolute;
+    bottom: -40px;
+    font-size: 22px;
+    color: rgba(255,255,255,0.7);
+    animation: floatUp linear infinite;
+}
+
+/* Animations */
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 class="name">Riddhi ❤️</h1>
+    <div class="subtitle">From Ganesh, with all my love</div>
+
+    <p class="love-text">
+        <span class="highlight-name">Riddhi</span>, from the moment you entered my life,<br>
+        every ordinary day became extraordinary.<br><br>
+        You are my smile in chaos, my calm in storms,<br>
+        my forever in this lifetime and beyond.
+    </p>
+
+    <div class="heart">❤️</div>
+
+    <p class="question-text">
+        So today, and every day after this,<br>
+        I just want to ask you one simple thing…
+    </p>
+
+    <button class="main-btn" onclick="showOptions()">
+        Will you be my Valentine forever?
+    </button>
+
+    <div id="options" class="hidden">
+        <button class="yes-btn" onclick="yesClicked()">Yes ❤️</button>
+        <button class="no-btn" id="noBtn">No 💔</button>
+    </div>
+
+    <div id="finalMessage" class="hidden">
+        Yayyy!! I choose you — today, tomorrow & always 💍❤️<br>
+        <span class="signature">Ganesh Tukarul</span>
+    </div>
+</div>
+
+<script>
+function showOptions() {
+    document.getElementById("options").style.display = "block";
+}
+
+function yesClicked() {
+    document.getElementById("options").style.display = "none";
+    document.getElementById("finalMessage").style.display = "block";
+}
+
+// 😈 Runaway NO button
+const noBtn = document.getElementById("noBtn");
+const options = document.getElementById("options");
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo() {
+    const maxX = options.offsetWidth - noBtn.offsetWidth;
+    const maxY = options.offsetHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// Floating hearts ❤️
+for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
